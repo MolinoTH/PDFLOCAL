@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bloquea cualquier conexión de red desde la página: los archivos nunca salen del equipo -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob:; font-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'">
+<title>PDF Local</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="logo" aria-hidden="true">P</span>
+    <span>PDF Local</span>
+  </a>
+  <span class="privacy" title="Todo el procesamiento ocurre en este equipo. La página tiene bloqueadas las conexiones de red.">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6zM9 12l2 2 4-4"/></svg>
+    Sin internet · nada se sube
+  </span>
+</header>
+
+<main>
+  <section id="home">
+    <div class="hero">
+      <h1>Herramientas PDF que se quedan en tu equipo</h1>
+      <p>Unir, ordenar, dividir, comprimir y convertir PDF sin subir nada a la nube. Todo se procesa aquí, en tu navegador.</p>
+    </div>
+    <div id="tool-grid" class="tool-grid"></div>
+  </section>
+
+  <section id="tool" hidden>
+    <div class="tool-head">
+      <a class="back" href="#" aria-label="Volver a las herramientas"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>
+      <div>
+        <h1 id="tool-title"></h1>
+        <p id="tool-desc"></p>
+      </div>
+    </div>
+    <div id="tool-body"></div>
+  </section>
+</main>
+
+<div id="busy" hidden>
+  <div class="busy-box">
+    <div class="spinner"></div>
+    <p id="busy-msg">Procesando…</p>
+  </div>
+</div>
+<div id="drop-hint" hidden>Suelta los archivos aquí</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="desbloquear.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
